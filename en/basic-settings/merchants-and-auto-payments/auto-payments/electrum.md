@@ -32,7 +32,6 @@ Fill in the required authorization fields.
 
 <figure><img src="../../../.gitbook/assets/image (1448)_eng.png" alt=""><figcaption></figcaption></figure>
 
-* **Number of confirmations for a payment to be considered completed** — leave this field empty to use the default value set by Electrum.
 * **Login** — enter the information from the "**User for connection**" field.
 * **Password** — enter the information from the "**User password for connection**" field.
 * **API server** — enter the information from the "**API server**" field.

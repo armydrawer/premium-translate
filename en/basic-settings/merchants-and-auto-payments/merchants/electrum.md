@@ -10,8 +10,6 @@ Electrum allows for the cancellation and substitution of transactions, which can
 When using merchants to receive funds, it is necessary to [recalculate the payment amount](https://premium.gitbook.io/main/en/basic-settings/valyuty-i-napravleniya/sozdanie-novogo-napravleniya-obmena#pereschet-po-summe-oplaty) at least for the status "**Paid Request**" in the exchange direction settings.
 
 You must also configure the automatic transition of requests to the status "**Under Review**" if the actual payment amount is less than the original (this option is found in the merchant module settings for receiving funds under the "**Merchants**" section).
-
-
 {% endhint %}
 
 {% hint style="warning" %}
@@ -40,7 +38,7 @@ Fill in the specified authorization fields.
 
 <figure><img src="../../../.gitbook/assets/image (1446)_eng.png" alt=""><figcaption></figcaption></figure>
 
-* **Number of confirmations for a payment to be considered completed** — leave this field empty to use the default value that Electrum employs.
+* **Number of confirmations for a payment to be considered completed** — specify **1** or more. Do not leave this field empty or set it to 0: otherwise, the exchange request will be considered paid based on a transaction that has not yet been included in a block. Such a transaction may be cancelled by the sender or fabricated by the Electrum server. The more confirmations required, the more secure the payment is, but the longer the customer has to wait for it to be credited.
 * **Login** — enter the information from the "**User for Connection**" line.
 * **Password** — enter the information from the "**User Password for Connection**" line.
 * **Api server** — fill this field only if the Electrum module is installed on a server different from the one where the Premium Exchanger script is installed. Enter the IP address in the format `111.111.111.111` (without specifying the `http/https` protocol).
