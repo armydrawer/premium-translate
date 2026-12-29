@@ -246,6 +246,7 @@
     * [Module Descriptions](basic-settings/settings/module-descriptions/README.md)
       * [Module Table](basic-settings/settings/module-descriptions/module-table.md)
     * [Card Type Identification](basic-settings/settings/card-type-identification.md)
+    * [Receipt check OnlyPDF](basic-settings/settings/receipt-check-onlypdf.md)
     * [Timer for Deleting Unpaid Applications](basic-settings/settings/timer-for-deleting-unpaid-applications.md)
     * [Setting Up Your Website for HTTPS Connection](basic-settings/settings/setting-up-your-website-for-https-connection.md)
     * [Website Functionality During Non-Working Hours](basic-settings/settings/website-functionality-during-non-working-hours.md)
