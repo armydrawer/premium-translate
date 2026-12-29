@@ -22,6 +22,12 @@ To use OnlyPDF, activate the following two modules in the **Modules** section:
 
 An OnlyPDF API token is required to connect the service. Contact OnlyPDF through its Telegram bot [@onlypdf\_robot](https://t.me/onlypdf_robot) to obtain the token.
 
+In the bot, subscribe to the required channels, purchase a check package, and select “API” → “Get token” (Получить токен). Without the required subscriptions, the service will not perform checks, even if your package is active.
+
+We recommend using a separate OnlyPDF account for each exchange website. If several websites use the same token, they share the package expiration date and check limit.
+
+For more information, see the [OnlyPDF API documentation](https://telegra.ph/API-bota-onlypdf-robot-11-13).
+
 ### Module configuration
 
 Go to **Modules → OnlyPDF**.
@@ -45,6 +51,8 @@ Two actions are available for the "fake, not a receipt" and "undefined" results:
 * **Admin notification** — the result itself does not prevent the customer from clicking the button, and a notification is sent to the administrator if notifications have been configured.
 
 After configuring the settings, click **Save**.
+
+By default, the payment confirmation button is hidden for “fake, not a receipt” results, while “undefined” results trigger an administrator notification without restricting the button. The default number of upload attempts is 2, including the initial upload. If the last file is still not recognized as a receipt, the action configured for a fake receipt is applied.
 
 #### Checking the connection
 
@@ -70,6 +78,17 @@ OnlyPDF is recommended for exchange directions where customers make transfers th
 
 For the initial upload, exchange directions with OnlyPDF enabled accept PDF files up to 5 MB. The website's overall upload limit may further restrict the maximum file size.
 
+#### Configuring Cron
+
+While the customer remains on the order page, the result is checked automatically. If the customer closes the page after uploading the receipt, Cron is required to continue the check.
+
+1. In the administration panel, go to Settings → Cron and find the OnlyPDF task.
+2. Leave the server execution setting at its default value (execution on request). If the website’s general Cron is working correctly, the last execution time should update every minute.
+3. If the execution time is missing or outdated, configure the job on the server to run once per minute. Use the general URL `https://your_website/cron.html` or the individual URL `https://your_website/cron-onlypdf_cron.html`.
+4. Click the Cron file button and copy the full URL from the administration panel, including the hcron parameter if present.
+
+For detailed instructions, see [How to Create a Cron Job on a Server?](https://premium.gitbook.io/main/en/basic-settings/faq/how-to-create-a-cron-job-on-a-server)
+
 ### How receipt checking works
 
 After creating an order and making a transfer, the customer must upload the original PDF receipt obtained from their bank or payment service.
@@ -92,6 +111,12 @@ The subsequent behavior of the system depends on the check result and module set
 **Important:** checking the authenticity of a PDF receipt does not confirm that funds have actually been received. The operator must verify receipt of funds before completing an exchange.
 
 In the event of a technical error or a prolonged service response, the payment confirmation button may become available without a successfully completed receipt check.
+
+If the service does not respond for about a minute, the check limit has been exhausted, or the required bot channel subscriptions are missing, the “I paid” button may become available even when the check has not finished or has not been performed. There is no separate configurable action for the “Not checked” result; the reason can be viewed in the order.
+
+OnlyPDF does not compare the payment amount or recipient details against the order, does not automatically change the order status, and does not automatically check receipts for orders created via the API. The operator must independently confirm that the funds have been received.
+
+Use an original PDF from the bank or payment service app. A re-saved or converted PDF may be identified as forged. Every check, including repeated checks and checks of files that turn out not to be receipts, consumes the package limit.
 
 ### Viewing check results in an order
 
@@ -146,6 +171,10 @@ Records can be filtered by order ID, date range, and check result.
 ### Configuring notifications
 
 To receive administrator notifications about problematic automatic receipt checks, configure the corresponding notification template.
+
+Notifications are optional: results are saved in the order and the check log regardless of whether notifications are enabled. Both email and Telegram are supported. For Telegram, open the Telegram templates section under Messages, select the OnlyPDF administrator notification, enter the message text, and enable sending. Notifications for problematic automatic check results may be sent regardless of the configured action for the “I paid” button. If another upload is permitted because the file was not recognized as a receipt, no notification is sent until the final result.
+
+To configure email notifications:
 
 1. Go to **Messages → E-mail templates**.
 2. Select **OnlyPDF** from the administrator notification list.
