@@ -141,6 +141,7 @@
       * [2328](basic-settings/merchants-and-auto-payments/auto-payments/2328.md)
       * [ABCEx](basic-settings/merchants-and-auto-payments/auto-payments/abcex.md)
       * [AI-pay](basic-settings/merchants-and-auto-payments/auto-payments/ai-pay.md)
+      * [Aifory Pro](basic-settings/merchants-and-auto-payments/auto-payments/aifory-pro.md)
       * [Alfabit Crypto](basic-settings/merchants-and-auto-payments/auto-payments/alfabit-crypto.md)
       * [APX](basic-settings/merchants-and-auto-payments/auto-payments/apx.md)
       * [Bankoro](basic-settings/merchants-and-auto-payments/auto-payments/bankoro.md)
