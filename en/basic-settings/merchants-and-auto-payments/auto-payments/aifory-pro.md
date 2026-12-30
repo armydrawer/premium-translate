@@ -16,6 +16,8 @@ If you need to update the module on the server, please refer to the [instruction
 
 To get started, visit the [Aifory Pro website](https://aifory.pro/business) and click the "**Get API**" button. You will be redirected to a Telegram chat with a service representative.
 
+<figure><img src="../../../.gitbook/assets/image (1075).png" alt=""><figcaption></figcaption></figure>
+
 Contact a service representative to enable bank card payouts via API.
 
 The following credentials are required for the module to operate:
@@ -32,7 +34,11 @@ In the admin panel, create a new auto payout in the "**Merchants**" ➔ "**Add A
 
 Select Aifory Pro from the drop-down list in the "**Module**" field, enter a name for the module, and click "**Save**".
 
+<figure><img src="../../../.gitbook/assets/image (1009).png" alt=""><figcaption></figcaption></figure>
+
 Fill in the specified authorization fields.
+
+<figure><img src="../../../.gitbook/assets/image (1032).png" alt=""><figcaption></figcaption></figure>
 
 **Domain** — do not fill in this field, leave it empty.
 
@@ -47,6 +53,8 @@ The PHP Sodium extension must be installed on your server for the module to work
 {% endhint %}
 
 ### Special Fields
+
+<figure><img src="../../../.gitbook/assets/image (1074).png" alt=""><figcaption></figcaption></figure>
 
 **From account** — select the Aifory Pro account from which funds will be debited when processing auto payouts.
 
